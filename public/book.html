@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book an appointment | Mikastudios</title>
+<meta name="description" content="Book a makeup, hair, lashes or brows appointment with Mikastudios.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:#fff;color:#000;font:300 17px/1.65 Jost,Futura,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.8rem,10vw,6rem)}h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}h3{font-size:1.4rem;margin:24px 0 8px}
+a{color:inherit}img{max-width:100%;display:block}
+.dark{background:#000;color:#fff}section{padding:72px 5vw}.in{max-width:1040px;margin:auto}
+.btn{display:inline-block;background:#000;color:#fff;border:1px solid #000;padding:12px 28px;font:400 1rem Jost,sans-serif;cursor:pointer;text-decoration:none}
+.dark .btn{background:#fff;color:#000;border-color:#fff}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #0002;padding:6px 0}.row span:last-child{white-space:nowrap}
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin-bottom:32px;min-width:0}legend{font:400 1.4rem 'Bodoni Moda',serif;margin-bottom:12px}
+input,select,textarea{width:100%;min-width:0;max-width:100%;font:300 1rem Jost,sans-serif;padding:11px;border:1px solid #000;border-radius:0;background:#fff;color:#000;margin:4px 0 12px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#000;flex:none}
+details{border-bottom:1px solid #000;padding:10px 0}summary{cursor:pointer;font-weight:500}
+.opt{display:flex;gap:10px;align-items:center;padding:6px 0}.opt span:last-child:not(:only-of-type){margin-left:auto;white-space:nowrap}.opt:has(>span:only-of-type){align-items:flex-start}.opt:has(>span:only-of-type)>input{margin-top:5px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}.day label{min-width:0}.link{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;padding:8px 0}
+aside{position:sticky;top:90px;border:1px solid #000;padding:24px}@media(max-width:760px){aside{position:static}}
+.err{font-weight:500;margin:10px 0}:focus-visible{outline:2px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+body,h2,h3,legend,input,select,textarea,.btn{font-family:Poppins,sans-serif}
+@media(max-width:760px){aside .btn{width:100%}summary{padding:8px 0}}
+@media(max-width:600px){footer a{padding:6px 0;margin:-6px 0}}
+@media(max-width:480px){.day{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.day .link{grid-column:1/-1;justify-self:start}}
+@media(max-width:430px){.day{grid-template-columns:minmax(0,1fr)}}
+
+.pagehead{padding:120px 5vw 56px}.pagehead h1{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1.15}
+#book{padding-top:56px}
+
+</style><link rel="stylesheet" href="nav.css"><script src="nav.js" defer></script></head><body>
+<nav class="site-nav" aria-label="Main"><a class="brand" href="./#home">Mikastudios</a><ul class="links" id="menu-links"><li><a href="./#home">Home</a></li><li><a href="./#founder">About</a></li><li><a href="./#services">Services</a></li><li><a href="gallery.html">Gallery</a></li></ul><a class="cta" href="book.html" aria-current="page">Book Now</a><button class="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-links"><i></i></button></nav>
+<header class="dark pagehead" data-hero><div class="in"><h1>Book your appointment</h1></div></header>
+<main>
+<section id="book"><div class="in"><div class="book"><form id="f" novalidate>
+<fieldset><legend>Select services</legend><div id="pick"></div></fieldset>
+<fieldset><legend>Date and time</legend><div id="days"></div><button type="button" class="link" id="add">Add another day</button></fieldset>
+<fieldset><legend>Where</legend><label>House call?<select id="hc"><option value="0">No, I’ll come to the studio</option><option value="650">Yes, in Gauteng (R650)</option><option value="900">Yes, outside Gauteng (R900)</option></select></label><label id="adl" hidden>Your address<input id="adr" autocomplete="street-address"></label><p>Plane tickets and accommodation are not included. The studio address is sent by email after payment.</p></fieldset>
+<fieldset><legend>Your details</legend><label>Name (optional)<input id="nm" autocomplete="name"></label><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input id="tel" type="tel" autocomplete="tel"></label>
+<label>Anything we should know? Include any allergies, skin conditions or sensitivities.<textarea id="note" rows="3"></textarea></label>
+</fieldset>
+<label class="opt"><input type="checkbox" id="ok"><span>I accept the studio policies, including the non-refundable deposit. <a href="./#policies" target="_blank" rel="noopener">Read the policies</a></span></label>
+</form>
+<aside><h3 style="margin-top:0">Your booking</h3><div id="sum"></div><p class="err" id="err" role="alert"></p><button class="btn" id="go">Pay deposit</button>
+<p id="done" role="status" hidden></p></aside></div></div></section>
+
+</main>
+<footer class="dark" style="border-top:1px solid #fff4;padding:40px 5vw"><div class="in" style="display:flex;flex-wrap:wrap;gap:16px 24px"><p style="margin-right:auto">Mikastudios, a beauty and hair studio</p><a href="./#services">Services</a><a href="./#founder">The Founder</a><a href="gallery.html">Gallery</a><a href="./#policies">Policies</a><a href="book.html">Book</a><p style="width:100%">© 2026 Mikastudios. All rights reserved.</p></div></footer>
+<script type="module">
+import S from './prices.js';
+const $=i=>document.getElementById(i),R=n=>'R'+n.toLocaleString('en-US'),all=[];
+for(const k in S){const[t,tag]=k.split('|');let p='';for(const x of S[k].split(',')){const[n,v]=x.split(':');const i=all.push({n,v:+v,tag})-1;p+=`<label class="opt"><input type="checkbox" data-i="${i}"><span>${n}</span><span>${R(+v)}</span></label>`}
+$('pick').innerHTML+=`<details><summary>${t}</summary>${p}</details>`}
+let taken=[];fetch('/api/slots').then(r=>r.json()).then(x=>taken=x).catch(()=>{});
+const d=new Date(Date.now()+864e5),min=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+function addDay(){const e=document.createElement('div');e.className='day';e.innerHTML=`<label>Date<input type="date" min="${min}"></label><label>Time<select><option value="">Choose date first</option></select></label><button type="button" class="link">Remove</button>`;
+const[a,s]=e.querySelectorAll('input,select');a.onchange=()=>{s.innerHTML='<option value="">Choose a time</option>';for(let h=7;h<20;h++){const t=String(h).padStart(2,'0')+':00',x=taken.includes(a.value+' '+t);s.add(new Option(t+(x?' (booked)':''),t));s.options[s.options.length-1].disabled=x}};
+e.querySelector('button').onclick=()=>{if($('days').children.length>1){e.remove();upd()}};$('days').append(e)}
+const chosen=()=>[...$('pick').querySelectorAll(':checked')].map(c=>all[c.dataset.i]);
+const slots=()=>[...$('days').children].map(e=>{const[a,s]=e.querySelectorAll('input,select');return{d:a.value,t:s.value}});
+let total=0;function upd(){const L=chosen().map(x=>[x.n,x.v]);for(const{t}of slots()){if(!t)continue;const h=parseInt(t);if(h<8)L.push(['Early fee '+t,200]);if(h>18)L.push(['After-hours fee '+t,250])}
+if(+$('hc').value)L.push(['House call',+$('hc').value]);total=L.reduce((a,x)=>a+x[1],0);$('adl').hidden=!+$('hc').value;
+$('sum').innerHTML=L.length?L.map(x=>`<div class="row"><span>${x[0]}</span><span>${R(x[1])}</span></div>`).join('')+`<div class="row"><b>Total</b><b>${R(total)}</b></div><div class="row"><b>Deposit now (50%)</b><b>${R(total/2)}</b></div>`:'<p>Choose a service to see your total.</p>';
+$('err').textContent=''}
+$('add').onclick=()=>{addDay();upd()};$('f').onchange=upd;$('f').onsubmit=e=>e.preventDefault();
+$('go').onclick=()=>{const s=slots(),k=s.map(x=>x.d+' '+x.t);
+const m=!chosen().length?'Select at least one service.':s.some(x=>!x.d||!x.t)?'Choose a date and time for each day.':s.some(x=>x.d<min)?'Choose a date from tomorrow onwards.':new Set(k).size<k.length?'Each day needs its own time slot.':k.some(x=>taken.includes(x))?'That time was just booked. Choose another.':+$('hc').value&&!$('adr').value.trim()?'Enter the house call address.':!$('em').validity.valid||!$('em').value?'Enter a valid email address.':!$('tel').value.trim()?'Enter a phone number.':!$('ok').checked?'Accept the studio policies to continue.':'';
+$('err').textContent=m;if(m)return;pay()};
+async function pay(){$('go').disabled=true;$('go').textContent='Opening Payfast…';
+try{const r=await fetch('/api/checkout',{method:'POST',body:JSON.stringify({services:chosen().map(x=>x.n),slots:slots().map(x=>x.d+' '+x.t),house:+$('hc').value,address:$('adr').value,name:$('nm').value,email:$('em').value,phone:$('tel').value,note:$('note').value})});
+const j=await r.json();if(!r.ok)throw Error(j.error);
+const f=document.createElement('form');f.method='post';f.action=j.url;for(const[k,v]of j.fields){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit()}
+catch(e){$('err').textContent=e.message||'Payment could not start. Please try again.';$('go').disabled=false;$('go').textContent='Pay deposit'}}
+addDay();upd();
+const q=new URLSearchParams(location.search).get('payment');if(q!==null){$('done').hidden=false;$('done').textContent=q==='success'?'Thank you. Once Payfast verifies your payment, we will email your confirmation.':q==='cancelled'?'Payment cancelled. Your time is held for up to 15 minutes.':'We could not determine the status of your payment. Please contact Mika or check your booking status before trying again.';$('done').scrollIntoView()}
+</script></body></html>
