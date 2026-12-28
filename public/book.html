@@ -41,7 +41,7 @@ body,h2,h3,legend,input,select,textarea,.btn{font-family:Poppins,sans-serif}
 <fieldset><legend>Where</legend><label>House call?<select id="hc"><option value="0">No, I’ll come to the studio</option><option value="650">Yes, in Gauteng (R650)</option><option value="900">Yes, outside Gauteng (R900)</option></select></label><label id="adl" hidden>Your address<input id="adr" autocomplete="street-address"></label><p>Plane tickets and accommodation are not included. The studio address is sent by email after payment.</p></fieldset>
 <fieldset><legend>Your details</legend><label>Name (optional)<input id="nm" autocomplete="name"></label><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input id="tel" type="tel" autocomplete="tel"></label>
 <label>Anything we should know? Include any allergies, skin conditions or sensitivities.<textarea id="note" rows="3"></textarea></label>
-<label>Inspiration photos for makeup or hair (optional)<input id="pics" type="file" accept="image/*" multiple></label></fieldset>
+</fieldset>
 <label class="opt"><input type="checkbox" id="ok"><span>I accept the studio policies, including the non-refundable deposit. <a href="./#policies" target="_blank" rel="noopener">Read the policies</a></span></label>
 </form>
 <aside><h3 style="margin-top:0">Your booking</h3><div id="sum"></div><p class="err" id="err" role="alert"></p><button class="btn" id="go">Pay deposit</button>
@@ -69,9 +69,8 @@ $('add').onclick=()=>{addDay();upd()};$('f').onchange=upd;$('f').onsubmit=e=>e.p
 $('go').onclick=()=>{const s=slots(),k=s.map(x=>x.d+' '+x.t);
 const m=!chosen().length?'Select at least one service.':s.some(x=>!x.d||!x.t)?'Choose a date and time for each day.':s.some(x=>x.d<min)?'Choose a date from tomorrow onwards.':new Set(k).size<k.length?'Each day needs its own time slot.':k.some(x=>taken.includes(x))?'That time was just booked. Choose another.':+$('hc').value&&!$('adr').value.trim()?'Enter the house call address.':!$('em').validity.valid||!$('em').value?'Enter a valid email address.':!$('tel').value.trim()?'Enter a phone number.':!$('ok').checked?'Accept the studio policies to continue.':'';
 $('err').textContent=m;if(m)return;pay()};
-const shrink=async f=>{const i=await createImageBitmap(f),c=document.createElement('canvas'),r=Math.min(1,900/Math.max(i.width,i.height));c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)};
 async function pay(){$('go').disabled=true;$('go').textContent='Opening Payfast…';
-try{const r=await fetch('/api/checkout',{method:'POST',body:JSON.stringify({services:chosen().map(x=>x.n),slots:slots().map(x=>x.d+' '+x.t),house:+$('hc').value,address:$('adr').value,name:$('nm').value,email:$('em').value,phone:$('tel').value,note:$('note').value,photos:await Promise.all([...$('pics').files].slice(0,3).map(shrink))})});
+try{const r=await fetch('/api/checkout',{method:'POST',body:JSON.stringify({services:chosen().map(x=>x.n),slots:slots().map(x=>x.d+' '+x.t),house:+$('hc').value,address:$('adr').value,name:$('nm').value,email:$('em').value,phone:$('tel').value,note:$('note').value})});
 const j=await r.json();if(!r.ok)throw Error(j.error);
 const f=document.createElement('form');f.method='post';f.action=j.url;for(const[k,v]of j.fields){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit()}
 catch(e){$('err').textContent=e.message||'Payment could not start. Please try again.';$('go').disabled=false;$('go').textContent='Pay deposit'}}
