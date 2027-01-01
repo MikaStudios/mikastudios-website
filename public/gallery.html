@@ -2,20 +2,18 @@
 <title>Gallery | Mikastudios</title>
 <meta name="description" content="Full Glam and Soft Glam makeup looks from Mikastudios, a beauty and hair studio.">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:#fff;color:#000;font:300 17px/1.65 Jost,Futura,sans-serif}
-h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.15}
-h1{font-size:clamp(2.8rem,10vw,6rem)}h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}h3{font-size:1.4rem;margin:24px 0 8px}
-a{color:inherit}img{max-width:100%;display:block}
-.dark{background:#000;color:#fff}section{padding:72px 5vw}.in{max-width:1040px;margin:auto}
-.gal-intro{max-width:56ch;color:#fffd;margin-bottom:48px}
-.gal-cat h3{font-size:1.35rem;margin:0 0 20px;display:flex;align-items:center;gap:16px}.gal-cat h3::after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
-.gal-row{list-style:none;display:flex;gap:16px;align-items:flex-start}.gal-row li{flex:var(--r) 1 0%;min-width:0}
-.gal-row a{display:block;line-height:0;cursor:zoom-in}.gal-row img{width:100%;height:auto;display:block}
-.gal-soft{background:#f4f4f4;color:#000}.gal-soft .gal-cat{max-width:620px;margin:auto}
-@media(max-width:600px){.gal-row{flex-direction:column;gap:20px}.gal-row li{flex:none;width:100%}}
+.gal-top{padding-top:128px;padding-bottom:48px}
+.gal-top .sec-head{margin-bottom:0}.gal-top h1{font-size:clamp(2.4rem,7vw,4rem);margin-bottom:0}
+.gal-intro{max-width:56ch;margin:28px auto 0;text-align:center;color:rgba(255,255,255,.88)}
+.back{display:inline-block;margin-bottom:24px;padding:10px 0;font-size:.85rem;letter-spacing:.08em;text-decoration:none}.back:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.gal-sec{padding-top:48px}.gal-sec+.gal-sec{padding-top:24px}
+.gal-cat h3{font-size:1.6rem;margin:0 0 28px;display:flex;align-items:center;gap:20px}.gal-cat h3::after{content:"";flex:1;height:1px;background:var(--gold)}
+.gal-row{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.gal-row li{flex:0 0 calc((100% - 48px)/3);min-width:0}
+.gal-row a{display:block;line-height:0;cursor:zoom-in;border:1px solid var(--gold)}.gal-row img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+@media(max-width:900px){.gal-row{gap:20px}.gal-row li{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){.gal-row{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:20px}.gal-row li{flex:none;width:100%}}
 html:has(#lb[open]){overflow:hidden}
 #lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;color:#fff}#lb::backdrop{background:#000}
 #lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}#lb figure{margin:0;text-align:center}
@@ -23,28 +21,21 @@ html:has(#lb[open]){overflow:hidden}
 #lb button{position:absolute;display:grid;place-items:center;width:44px;height:44px;background:none;border:1px solid #fff6;color:#fff;font:300 1.6rem/1 Poppins,sans-serif;cursor:pointer}
 #lb .x{top:16px;right:16px}#lb .pv,#lb .nx{top:50%;margin-top:-22px}#lb .pv{left:16px}#lb .nx{right:16px}#lb button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:600px){#lb .pv,#lb .nx{top:auto;bottom:20px;margin-top:0}}
-.gal-top{padding-top:112px}
-.back{display:inline-block;margin-bottom:28px;padding:8px 0;font-size:.9rem;letter-spacing:.08em;text-decoration:none}.back:hover{text-decoration:underline;text-underline-offset:4px}
-.gal-top h1{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:24px}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 24px}footer p:first-child{margin-right:auto}footer p:last-child{width:100%}
-.err{font-weight:500}:focus-visible{outline:2px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
-body,h2,h3,.btn{font-family:Poppins,sans-serif}
-@media(max-width:600px){footer a{padding:6px 0;margin:-6px 0}}
 </style><link rel="stylesheet" href="nav.css"><script src="nav.js" defer></script></head><body>
 <nav class="site-nav" aria-label="Main"><a class="brand" href="./#home">Mikastudios</a><ul class="links" id="menu-links"><li><a href="./#home">Home</a></li><li><a href="./#founder">About</a></li><li><a href="./#services">Services</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li></ul><a class="cta" href="book.html">Book Now</a><button class="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-links"><i></i></button></nav>
 <main>
-<section id="gallery" class="dark gal-top"><div class="in"><a class="back" href="./">&larr; Back to main website</a><h1>Gallery</h1><p class="gal-intro">A selection of makeup looks from our Full Glam and Soft Glam services.</p>
-<div class="gal-cat"><h3>Full Glam</h3><ul class="gal-row" aria-label="Full Glam photographs">
-<li style="--r:.5645"><a href="assets/gallery/full-glam-1.jpg" data-cap="Full Glam, photo 1 of 3"><img src="assets/gallery/full-glam-1.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Full Glam makeup with soft white eyeshadow, winged liner, rosy blush and a nude lip, with a sleek bun, in front of a round gold mirror"></a></li>
-<li style="--r:.75"><a href="assets/gallery/full-glam-2.jpg" data-cap="Full Glam, photo 2 of 3"><img src="assets/gallery/full-glam-2.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Full Glam makeup with golden eyeshadow, bold lashes, rosy blush and a glossy nude lip, with hair styled in an updo"></a></li>
-<li style="--r:.5645"><a href="assets/gallery/full-glam-3.jpg" data-cap="Full Glam, photo 3 of 3"><img src="assets/gallery/full-glam-3.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Full Glam makeup with soft pink eyeshadow, dark winged liner, pink blush and a muted nude lip, with a high braided bun"></a></li>
+<section id="gallery" class="dark gal-top"><div class="in"><a class="back" href="./">&larr; Back to main website</a><header class="sec-head"><h1>Gallery</h1></header><p class="gal-intro">A selection of makeup looks from our Full Glam and Soft Glam services.</p></div></section>
+<section id="full-glam" class="dark gal-sec"><div class="in"><div class="gal-cat"><h3>Full Glam</h3><ul class="gal-row" aria-label="Full Glam photographs">
+<li style="--pos:50% 40%"><a href="assets/gallery/full-glam-1.jpg" data-cap="Full Glam, photo 1 of 3"><img src="assets/gallery/full-glam-1.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Full Glam makeup with soft white eyeshadow, winged liner, rosy blush and a nude lip, with a sleek bun, in front of a round gold mirror"></a></li>
+<li style="--pos:50% 50%"><a href="assets/gallery/full-glam-2.jpg" data-cap="Full Glam, photo 2 of 3"><img src="assets/gallery/full-glam-2.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Full Glam makeup with golden eyeshadow, bold lashes, rosy blush and a glossy nude lip, with hair styled in an updo"></a></li>
+<li style="--pos:50% 25%"><a href="assets/gallery/full-glam-3.jpg" data-cap="Full Glam, photo 3 of 3"><img src="assets/gallery/full-glam-3.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Full Glam makeup with soft pink eyeshadow, dark winged liner, pink blush and a muted nude lip, with a high braided bun"></a></li>
 </ul></div></div></section>
-<section id="soft-glam" class="gal-soft"><div class="in"><div class="gal-cat"><h3>Soft Glam</h3><ul class="gal-row" aria-label="Soft Glam photographs">
-<li style="--r:.5645"><a href="assets/gallery/soft-glam-1.jpg" data-cap="Soft Glam, photo 1 of 2"><img src="assets/gallery/soft-glam-1.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Soft Glam makeup with neutral brown eyeshadow, a subtle wing, warm blush and a nude lip, with long glossy waves parted in the centre"></a></li>
-<li style="--r:.5645"><a href="assets/gallery/soft-glam-2.jpg" data-cap="Soft Glam, photo 2 of 2"><img src="assets/gallery/soft-glam-2.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Soft Glam makeup with peachy-pink eyeshadow, defined liner, rosy blush and a nude lip, with a high ponytail of long waves"></a></li>
+<section id="soft-glam" class="dark gal-sec"><div class="in"><div class="gal-cat"><h3>Soft Glam</h3><ul class="gal-row" aria-label="Soft Glam photographs">
+<li style="--pos:50% 0%"><a href="assets/gallery/soft-glam-1.jpg" data-cap="Soft Glam, photo 1 of 2"><img src="assets/gallery/soft-glam-1.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Soft Glam makeup with neutral brown eyeshadow, a subtle wing, warm blush and a nude lip, with long glossy waves parted in the centre"></a></li>
+<li style="--pos:50% 15%"><a href="assets/gallery/soft-glam-2.jpg" data-cap="Soft Glam, photo 2 of 2"><img src="assets/gallery/soft-glam-2.jpg" width="591" height="1047" loading="lazy" decoding="async" alt="Soft Glam makeup with peachy-pink eyeshadow, defined liner, rosy blush and a nude lip, with a high ponytail of long waves"></a></li>
 </ul></div></div></section>
 </main>
-<footer class="dark" style="border-top:1px solid #fff4;padding:40px 5vw"><div class="in"><p>Mikastudios, a beauty and hair studio</p><a href="./#services">Services</a><a href="./#founder">The Founder</a><a href="gallery.html">Gallery</a><a href="./#policies">Policies</a><a href="book.html">Book</a><p>&copy; 2026 Mikastudios. All rights reserved.</p></div></footer>
+<footer class="dark site-foot"><div class="in"><p class="foot-brand">Mikastudios, a beauty and hair studio</p><nav aria-label="Footer"><a href="./#services">Services</a><a href="./#founder">The Founder</a><a href="gallery.html">Gallery</a><a href="./#policies">Policies</a><a href="book.html">Book</a></nav><p class="copy">© 2026 Mikastudios. All rights reserved.</p></div></footer>
 <dialog id="lb" aria-label="Enlarged photograph"><button class="x" type="button" aria-label="Close">&times;</button><button class="pv" type="button" aria-label="Previous photograph">&lsaquo;</button><button class="nx" type="button" aria-label="Next photograph">&rsaquo;</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 <script>
 (()=>{const lb=document.getElementById('lb');if(!lb||!lb.showModal)return;

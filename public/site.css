@@ -1,0 +1,71 @@
+/* Mikastudios shared styles: index.html, gallery.html and book.html.
+   Palette: black, white and champagne gold only. Gold is an accent (hairlines, frames,
+   small labels and selected details on black). On white, gold is decorative only:
+   it is 2.4:1 against white, so it never carries text or control edges there.
+   No animation, parallax, smooth scrolling or decorative transitions. */
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--black:#000;--white:#fff;--gold:#C6A15B;--hair:rgba(0,0,0,.18);--hair-light:rgba(255,255,255,.22)}
+*{box-sizing:inherit;margin:0;padding:0}html{scroll-padding-top:96px}
+body{background:#fff;color:#000;font:300 17px/1.65 Poppins,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.8rem,10vw,6rem)}h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}h3{font-size:1.4rem;margin:24px 0 8px}
+a{color:inherit}img{max-width:100%;display:block}
+.dark{background:#000;color:#fff}section{padding:96px 5vw}.in{max-width:1040px;margin:auto}
+@media(max-width:600px){section{padding:72px 5vw}}
+.btn{display:inline-block;background:#000;color:#fff;border:1px solid #000;padding:12px 28px;font:400 1rem Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.dark .btn{background:#fff;color:#000;border-color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+input,select,textarea,legend{font-family:Poppins,sans-serif}
+
+/* Section headings: small label, Bodoni title, short gold rule */
+.label{font:500 .72rem/1.4 Poppins,sans-serif;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-bottom:18px}
+.dark .label{color:var(--gold)}
+.sec-head{text-align:center;margin-bottom:56px}.sec-head h2{margin-bottom:0}
+.sec-head::after,.rule::after{content:"";display:block;width:48px;height:1px;background:var(--gold);margin:28px auto 0}
+.rule::after{margin-bottom:0}
+.sub-head{text-align:center;margin:88px 0 40px}.sub-head h3{margin:0;font-size:1.6rem}.sub-head .label{margin-bottom:12px}
+@media(max-width:600px){.sub-head{margin-top:64px}}
+
+/* Services: category tiles */
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:4/5;background:#000;color:#fff;border:1px solid var(--gold);text-decoration:none;overflow:hidden}
+.tile img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 25%}
+.tile-art{display:grid;place-items:center;margin:10px;margin-bottom:0;border:1px solid rgba(198,161,91,.45);color:var(--gold);font:400 1.8rem 'Bodoni Moda',Didot,serif;letter-spacing:.08em}
+.tile-name{display:flex;align-items:center;justify-content:center;text-align:center;min-height:4.4em;padding:12px 14px;border-top:1px solid var(--gold);font:400 1.1rem/1.25 'Bodoni Moda',Didot,serif}
+.tile-art+.tile-name{margin-top:10px}
+.tile:hover .tile-name{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
+.tile:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:420px){.tiles{gap:10px}.tile-name{font-size:.98rem;padding:10px 8px}.tile-art{font-size:1.4rem}}
+
+/* Services: complete price lists */
+.cols{columns:2 380px;column-gap:88px}.group{break-inside:avoid;margin-bottom:36px}
+.group h3{margin:0 0 6px;font-size:1.7rem;padding-bottom:12px;border-bottom:1px solid var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--hair);padding:13px 0;font-size:1.08rem;line-height:1.4}
+.row span:first-child{min-width:0;text-wrap:pretty}.row span:last-child{white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+@media(min-width:601px){.row span:first-child{display:flex;flex:1;align-items:baseline;gap:14px}.row span:first-child::after{content:"";flex:1;min-width:24px;border-bottom:1px dotted rgba(0,0,0,.4)}}
+@media(max-width:600px){.row{padding:14px 0;gap:16px}}
+.note{text-align:center;margin-top:24px;font-size:.92rem;color:rgba(0,0,0,.75)}
+
+/* Founder */
+.founder{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.portrait{position:relative;width:100%;max-width:520px;padding:0 22px 22px 0;margin:0 auto}
+.portrait::before{content:"";position:absolute;top:22px;left:22px;right:0;bottom:0;border:1px solid var(--gold);border-radius:999px 999px 0 0}
+.arch{position:relative;filter:grayscale(1) contrast(1.05);border-radius:999px 999px 0 0;width:100%;margin:0;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.bio h2{margin-bottom:0}.bio h2::after{content:"";display:block;width:48px;height:1px;background:var(--gold);margin:28px 0 28px}
+.bio h3{font-size:1.9rem;margin:0 0 16px}
+.bio p{max-width:44ch;color:rgba(255,255,255,.88)}
+@media(max-width:760px){.founder{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}.bio{text-align:center}.bio h2::after{margin:24px auto}.bio p{margin:0 auto}}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--gold);padding:56px 5vw 40px;text-align:center}
+.site-foot .in{display:flex;flex-direction:column;align-items:center;gap:20px}
+.foot-brand{font:400 1.4rem 'Bodoni Moda',Didot,serif;letter-spacing:.02em}
+.site-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.site-foot nav a{padding:10px 14px;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.site-foot nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.site-foot .copy{width:100%;max-width:520px;border-top:1px solid rgba(198,161,91,.45);padding-top:24px;margin-top:4px;font-size:.85rem;color:rgba(255,255,255,.78)}
+@media(max-width:600px){.site-foot nav a{padding:12px 10px}}
+
+/* Studio policies */
+#policies .group h3{font-size:1.35rem}#policies .group{margin-bottom:32px}
+#policies .group p{color:rgba(255,255,255,.88)}
