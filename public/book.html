@@ -2,44 +2,55 @@
 <title>Book an appointment | Mikastudios</title>
 <meta name="description" content="Book a makeup, hair, lashes or brows appointment with Mikastudios.">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:#fff;color:#000;font:300 17px/1.65 Jost,Futura,sans-serif}
-h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.15}
-h1{font-size:clamp(2.8rem,10vw,6rem)}h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}h3{font-size:1.4rem;margin:24px 0 8px}
-a{color:inherit}img{max-width:100%;display:block}
-.dark{background:#000;color:#fff}section{padding:72px 5vw}.in{max-width:1040px;margin:auto}
-.btn{display:inline-block;background:#000;color:#fff;border:1px solid #000;padding:12px 28px;font:400 1rem Jost,sans-serif;cursor:pointer;text-decoration:none}
-.dark .btn{background:#fff;color:#000;border-color:#fff}
-.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #0002;padding:6px 0}.row span:last-child{white-space:nowrap}
-.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
-fieldset{border:0;margin-bottom:32px;min-width:0}legend{font:400 1.4rem 'Bodoni Moda',serif;margin-bottom:12px}
-input,select,textarea{width:100%;min-width:0;max-width:100%;font:300 1rem Jost,sans-serif;padding:11px;border:1px solid #000;border-radius:0;background:#fff;color:#000;margin:4px 0 12px}
-input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#000;flex:none}
-details{border-bottom:1px solid #000;padding:10px 0}summary{cursor:pointer;font-weight:500}
-.opt{display:flex;gap:10px;align-items:center;padding:6px 0}.opt span:last-child:not(:only-of-type){margin-left:auto;white-space:nowrap}.opt:has(>span:only-of-type){align-items:flex-start}.opt:has(>span:only-of-type)>input{margin-top:5px}
-.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}.day label{min-width:0}.link{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;padding:8px 0}
-aside{position:sticky;top:90px;border:1px solid #000;padding:24px}@media(max-width:760px){aside{position:static}}
-.err{font-weight:500;margin:10px 0}:focus-visible{outline:2px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
-body,h2,h3,legend,input,select,textarea,.btn{font-family:Poppins,sans-serif}
-@media(max-width:760px){aside .btn{width:100%}summary{padding:8px 0}}
-@media(max-width:600px){footer a{padding:6px 0;margin:-6px 0}}
+.pagehead{padding:128px 5vw 64px;text-align:center}.pagehead .sec-head{margin-bottom:0}.pagehead h1{font-size:clamp(2.2rem,6.5vw,3.8rem);margin:0}
+#book{padding-top:72px}
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;align-items:start}@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr);gap:40px}}
+#f{counter-reset:step}
+fieldset{counter-increment:step;border:0;border-top:1px solid var(--hair);padding-top:32px;margin-bottom:40px;min-width:0}fieldset:first-child{border-top:0;padding-top:0}
+legend{float:left;width:100%;font:400 1.7rem/1.2 'Bodoni Moda',Didot,serif;margin-bottom:20px;padding:0}legend+*{clear:both}
+legend::before{content:"0" counter(step);content:"0" counter(step)/"";display:inline-block;vertical-align:middle;margin:0 16px 4px 0;padding-bottom:3px;border-bottom:1px solid var(--gold);font:500 .75rem/1 Poppins,sans-serif;letter-spacing:.2em}
+label{display:block;font-size:.9rem}
+fieldset>p{font-size:.88rem;color:rgba(0,0,0,.72)}
+input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:300 1rem Poppins,sans-serif;padding:13px 14px;min-height:48px;border:1px solid #000;border-radius:0;background:#fff;color:#000;margin:6px 0 18px}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center}
+textarea{resize:vertical}input:not([type=checkbox]),select{height:50px}textarea{height:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #000;outline-offset:2px}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;display:grid;place-content:center;box-sizing:border-box;width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;border:1px solid #000;background:#fff}
+input[type=checkbox]:checked{background:#000}input[type=checkbox]:checked::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details{border-bottom:1px solid var(--hair);padding:0}details[open]{border-bottom-color:var(--gold);padding-bottom:10px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;cursor:pointer;list-style:none;font:400 1.2rem 'Bodoni Moda',Didot,serif}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;border:solid #000;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 4px 0 0}details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.opt{display:flex;gap:12px;align-items:center;padding:8px 0;min-height:44px;cursor:pointer}.opt span:last-child:not(:only-of-type){margin-left:auto;white-space:nowrap}.opt:has(>span:only-of-type){align-items:flex-start}.opt:has(>span:only-of-type)>input{margin-top:5px}
+details .opt{border-top:1px solid rgba(0,0,0,.08)}
+#f>.opt{margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair);padding:9px 0}.row span:last-child{white-space:nowrap}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px 16px;align-items:end;padding:18px 18px 4px;margin-bottom:14px;border:1px solid var(--hair)}.day label{min-width:0}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:inherit;color:inherit;padding:8px 0;min-height:44px;margin-bottom:12px}
+#add{border:1px solid #000;text-decoration:none;padding:12px 22px;min-height:48px;margin:0;font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+#add:hover{background:#000;color:#fff}
+aside{position:sticky;top:90px;background:#000;color:#fff;border:1px solid var(--gold);padding:32px 28px}
+aside h3{font-size:1.7rem;margin:0 0 16px!important;padding-bottom:16px;border-bottom:1px solid var(--gold)}
+aside .row{border-bottom-color:var(--hair-light)}#sum>.row:last-child b{color:var(--gold)}#sum p{color:rgba(255,255,255,.8);padding:8px 0}
+aside .btn{display:block;width:100%;margin-top:20px;background:var(--gold);color:#000;border:1px solid var(--gold);padding:17px 24px;font:500 .82rem Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+aside .btn:hover{background:#000;color:var(--gold)}aside .btn:disabled{opacity:.6;cursor:not-allowed}
+aside :focus-visible{outline-color:#fff;outline-offset:3px}
+.err{font-weight:500;margin:10px 0}.err:not(:empty){border-left:2px solid var(--gold);padding-left:12px}
+#done{margin-top:16px;padding-top:16px;border-top:1px solid var(--gold)}
+@media(max-width:760px){aside{position:static;padding:28px 20px}summary{min-height:56px}}
+@media(max-width:600px){#add{width:100%;text-align:center}}
 @media(max-width:480px){.day{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.day .link{grid-column:1/-1;justify-self:start}}
-@media(max-width:430px){.day{grid-template-columns:minmax(0,1fr)}}
-
-.pagehead{padding:120px 5vw 56px}.pagehead h1{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1.15}
-#book{padding-top:56px}
-
+@media(max-width:430px){.day{grid-template-columns:minmax(0,1fr)}legend{font-size:1.5rem}}
 </style><link rel="stylesheet" href="nav.css"><script src="nav.js" defer></script></head><body>
 <nav class="site-nav" aria-label="Main"><a class="brand" href="./#home">Mikastudios</a><ul class="links" id="menu-links"><li><a href="./#home">Home</a></li><li><a href="./#founder">About</a></li><li><a href="./#services">Services</a></li><li><a href="gallery.html">Gallery</a></li></ul><a class="cta" href="book.html" aria-current="page">Book Now</a><button class="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-links"><i></i></button></nav>
-<header class="dark pagehead" data-hero><div class="in"><h1>Book your appointment</h1></div></header>
+<header class="dark pagehead" data-hero><div class="in"><div class="sec-head"><p class="label">Booking</p><h1>Book your appointment</h1></div></div></header>
 <main>
 <section id="book"><div class="in"><div class="book"><form id="f" novalidate>
 <fieldset><legend>Select services</legend><div id="pick"></div></fieldset>
 <fieldset><legend>Date and time</legend><div id="days"></div><button type="button" class="link" id="add">Add another day</button></fieldset>
 <fieldset><legend>Where</legend><label>House call?<select id="hc"><option value="0">No, I’ll come to the studio</option><option value="650">Yes, in Gauteng (R650)</option><option value="900">Yes, outside Gauteng (R900)</option></select></label><label id="adl" hidden>Your address<input id="adr" autocomplete="street-address"></label><p>Plane tickets and accommodation are not included. The studio address is sent by email after payment.</p></fieldset>
-<fieldset><legend>Your details</legend><label>Name (optional)<input id="nm" autocomplete="name"></label><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input id="tel" type="tel" autocomplete="tel"></label>
+<fieldset><legend>Your details</legend><label>Name<input id="nm" autocomplete="name" aria-required="true"></label><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input id="tel" type="tel" autocomplete="tel"></label>
 <label>Anything we should know? Include any allergies, skin conditions or sensitivities.<textarea id="note" rows="3"></textarea></label>
 </fieldset>
 <label class="opt"><input type="checkbox" id="ok"><span>I accept the studio policies, including the non-refundable deposit. <a href="./#policies" target="_blank" rel="noopener">Read the policies</a></span></label>
@@ -48,7 +59,7 @@ body,h2,h3,legend,input,select,textarea,.btn{font-family:Poppins,sans-serif}
 <p id="done" role="status" hidden></p></aside></div></div></section>
 
 </main>
-<footer class="dark" style="border-top:1px solid #fff4;padding:40px 5vw"><div class="in" style="display:flex;flex-wrap:wrap;gap:16px 24px"><p style="margin-right:auto">Mikastudios, a beauty and hair studio</p><a href="./#services">Services</a><a href="./#founder">The Founder</a><a href="gallery.html">Gallery</a><a href="./#policies">Policies</a><a href="book.html">Book</a><p style="width:100%">© 2026 Mikastudios. All rights reserved.</p></div></footer>
+<footer class="dark site-foot"><div class="in"><p class="foot-brand">Mikastudios, a beauty and hair studio</p><nav aria-label="Footer"><a href="./#services">Services</a><a href="./#founder">The Founder</a><a href="gallery.html">Gallery</a><a href="./#policies">Policies</a><a href="book.html">Book</a></nav><p class="copy">© 2026 Mikastudios. All rights reserved.</p></div></footer>
 <script type="module">
 import S from './prices.js';
 const $=i=>document.getElementById(i),R=n=>'R'+n.toLocaleString('en-US'),all=[];
@@ -67,7 +78,7 @@ $('sum').innerHTML=L.length?L.map(x=>`<div class="row"><span>${x[0]}</span><span
 $('err').textContent=''}
 $('add').onclick=()=>{addDay();upd()};$('f').onchange=upd;$('f').onsubmit=e=>e.preventDefault();
 $('go').onclick=()=>{const s=slots(),k=s.map(x=>x.d+' '+x.t);
-const m=!chosen().length?'Select at least one service.':s.some(x=>!x.d||!x.t)?'Choose a date and time for each day.':s.some(x=>x.d<min)?'Choose a date from tomorrow onwards.':new Set(k).size<k.length?'Each day needs its own time slot.':k.some(x=>taken.includes(x))?'That time was just booked. Choose another.':+$('hc').value&&!$('adr').value.trim()?'Enter the house call address.':!$('em').validity.valid||!$('em').value?'Enter a valid email address.':!$('tel').value.trim()?'Enter a phone number.':!$('ok').checked?'Accept the studio policies to continue.':'';
+const m=!chosen().length?'Select at least one service.':s.some(x=>!x.d||!x.t)?'Choose a date and time for each day.':s.some(x=>x.d<min)?'Choose a date from tomorrow onwards.':new Set(k).size<k.length?'Each day needs its own time slot.':k.some(x=>taken.includes(x))?'That time was just booked. Choose another.':+$('hc').value&&!$('adr').value.trim()?'Enter the house call address.':!$('nm').value.trim()?'Enter your name.':!$('em').validity.valid||!$('em').value?'Enter a valid email address.':!$('tel').value.trim()?'Enter a phone number.':!$('ok').checked?'Accept the studio policies to continue.':'';
 $('err').textContent=m;if(m)return;pay()};
 async function pay(){$('go').disabled=true;$('go').textContent='Opening Payfast…';
 try{const r=await fetch('/api/checkout',{method:'POST',body:JSON.stringify({services:chosen().map(x=>x.n),slots:slots().map(x=>x.d+' '+x.t),house:+$('hc').value,address:$('adr').value,name:$('nm').value,email:$('em').value,phone:$('tel').value,note:$('note').value})});
